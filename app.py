@@ -21,8 +21,7 @@ def get_user():
     username = request.args.get("username", "")
     conn = get_db()
     cursor = conn.cursor()
-    query = f"SELECT id, username FROM users WHERE username = '{username}'"
-    cursor.execute(query)
+    cursor.execute("SELECT id, username FROM users WHERE username = ?", (username,))
     rows = cursor.fetchall()
     conn.close()
     return jsonify({"users": rows})
